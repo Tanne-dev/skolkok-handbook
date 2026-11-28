@@ -53,8 +53,9 @@ model is `google/gemini-2.5-flash-lite`. Set `OPENROUTER_RECIPE_MODEL` to
 override it with a model that supports image input and structured outputs.
 
 **Phân tích bằng AI** sends the source photo and/or pasted recipe text to
-OpenRouter only when clicked. It creates an editable draft and leaves the
-original photo in place. Nutrition notes are qualitative; numeric nutrition
+OpenRouter only when clicked. It fills the editable draft and generates a finished-dish illustration after
+successful analysis, preserving any uploaded finished-dish photo. If image
+generation fails, use the separate image button to retry. Nutrition notes are qualitative; numeric nutrition
 requires verified ingredient data. Use **Cùng cỡ với suất gốc** to scale a
 recipe without entering school portion factors. The calculator runs locally
 without calling OpenRouter.
