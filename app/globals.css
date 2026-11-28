@@ -8,3 +8,10 @@
   main{padding-bottom:calc(27px + env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
   input,select,textarea,.ingredient input,.ingredient select,.step-editor textarea,.search input{font-size:16px}
 }
+
+.recipe-editor {
+  border: 0;
+  margin: 0;
+  min-inline-size: 0;
+  padding: 0;
+}

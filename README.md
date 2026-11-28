@@ -44,3 +44,17 @@ Images upload directly to private Supabase Storage, up to 10 MB each. Recipe met
 ## Status
 
 Source migration is independent of provisioning. A successful Next.js build does not prove the database, storage policies or owner login are provisioned; validate those against the configured Supabase project before production use.
+
+## AI recipe import (optional)
+
+Add `OPENROUTER_API_KEY` as a server-only secret on Vercel Production (or
+in `.env.local` for local development), then redeploy. The default vision
+model is `google/gemini-2.5-flash-lite`. Set `OPENROUTER_RECIPE_MODEL` to
+override it with a model that supports image input and structured outputs.
+
+**Phân tích bằng AI** sends the source photo and/or pasted recipe text to
+OpenRouter only when clicked. It creates an editable draft and leaves the
+original photo in place. Nutrition notes are qualitative; numeric nutrition
+requires verified ingredient data. Use **Cùng cỡ với suất gốc** to scale a
+recipe without entering school portion factors. The calculator runs locally
+without calling OpenRouter.
