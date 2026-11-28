@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import {cookies} from "next/headers";
 import LocaleProvider from "./locale-provider";
-import {getLocale, LOCALE_COOKIE, pageTitle} from "../lib/locale";
+import {getLocale, LOCALE_COOKIE, APP_NAME} from "../lib/locale";
 import "./globals.css";
 
 const appMetadata: Metadata = {
-  applicationName: "Skolkök",
+  applicationName: APP_NAME,
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Skolkök", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: APP_NAME, statusBarStyle: "default" },
   other: {
     "apple-mobile-web-app-capable": "yes",
     "codex-preview": "development",
@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = getLocale((await cookies()).get(LOCALE_COOKIE)?.value);
   return {
     ...appMetadata,
-    title: pageTitle(locale),
+    title: APP_NAME,
     description: locale === 'sv' ? 'Recept, tillagning och portionsberäkning för skolköket.' :
       'Công thức, quy trình và định lượng cho bếp trường học.',
   };

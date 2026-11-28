@@ -1,7 +1,7 @@
 'use client';
 
 import {createContext, useContext, useEffect, useState, type ReactNode} from 'react';
-import {LOCALE_COOKIE, pageTitle, translate, type Locale} from '../lib/locale';
+import {LOCALE_COOKIE, translate, type Locale} from '../lib/locale';
 
 type LocaleContextValue = {
   locale: Locale;
@@ -20,7 +20,6 @@ export default function LocaleProvider({initialLocale, children}: {initialLocale
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = pageTitle(locale);
   }, [locale]);
 
   function setLocale(next: Locale) {

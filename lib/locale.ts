@@ -1,4 +1,5 @@
 export type Locale = 'vi' | 'sv';
+export const APP_NAME = 'My cooking Book';
 export const LOCALE_COOKIE = 'skolkok-language';
 
 export function getLocale(value: unknown): Locale {
@@ -7,10 +8,6 @@ export function getLocale(value: unknown): Locale {
 
 export function intlLocale(locale: Locale) {
   return locale === 'sv' ? 'sv-SE' : 'vi-VN';
-}
-
-export function pageTitle(locale: Locale) {
-  return locale === 'sv' ? 'Skolkök · Skolköket' : 'Skolkök · Sổ tay bếp trường';
 }
 
 const swedish = new Map(
@@ -50,7 +47,7 @@ Món hằng ngày|Vardagsrätter
 Bánh|Bakning
 Sốt|Såser
 Salad|Sallader
-Skolkök trang chủ|Skolkök startsida
+Trang chủ {0}|{0} startsida
 SỔ TAY BẾP TRƯỜNG|SKOLKÖKETS HANDBOK
 KHÔNG GIAN BẾP|KÖKET
 Món ăn hằng ngày|Vardagsrätter
@@ -282,7 +279,7 @@ Mật khẩu|Lösenord
 Sổ tay bếp trường của bạn.|Din handbok för skolköket.
 Bản Vercel đang được kết nối dữ liệu. Bạn hãy tiếp tục sử dụng|Vercel-versionen inväntar databasanslutning. Använd
 sổ tay hiện tại|den nuvarande handboken
-Đang tải Skolkök…|Laddar Skolkök…
+Đang tải {0}…|Laddar {0}…
 Ngôn ngữ giao diện|Gränssnittsspråk
 Email hoặc mật khẩu không đúng.|Fel e-postadress eller lösenord.
 Tệp chứa quá nhiều công thức cho một lần khôi phục (tối đa 4 MB nội dung, không tính ảnh). Hãy chia nhỏ tệp.|Filen innehåller för många recept för en återställning (högst 4 MB receptinnehåll, exklusive bilder). Dela upp filen.

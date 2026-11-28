@@ -125,3 +125,10 @@
   .topbar { flex-wrap: wrap; }
   .topbar-right { gap: 8px; flex-wrap: wrap; }
 }
+
+.brand-name {
+  min-width: 0;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -0.65px;
+}

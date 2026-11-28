@@ -5,9 +5,10 @@ import {useLocale} from './locale-provider';
 type LoadingStatusProps = {
   message: string;
   floating?: boolean;
+  value?: string;
 };
 
-export default function LoadingStatus({message, floating = false}: LoadingStatusProps) {
+export default function LoadingStatus({message, floating = false, value}: LoadingStatusProps) {
   const {t} = useLocale();
   return (
     <div
@@ -19,7 +20,7 @@ export default function LoadingStatus({message, floating = false}: LoadingStatus
       {message && (
         <div className="loading-status">
           <span className="loading-spinner" aria-hidden="true" />
-          <span>{t(message)}</span>
+          <span>{value === undefined ? t(message) : t(message, value)}</span>
         </div>
       )}
     </div>
