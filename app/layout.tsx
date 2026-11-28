@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import {cookies} from "next/headers";
+import LocaleProvider from "./locale-provider";
+import {getLocale, LOCALE_COOKIE, pageTitle} from "../lib/locale";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Skolkök · Sổ tay bếp trường",
-  description: "Công thức, quy trình và định lượng cho bếp trường học.",
+const appMetadata: Metadata = {
   applicationName: "Skolkök",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Skolkök", statusBarStyle: "default" },
@@ -18,18 +19,29 @@ export const metadata: Metadata = {
   },
 };
 
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getLocale((await cookies()).get(LOCALE_COOKIE)?.value);
+  return {
+    ...appMetadata,
+    title: pageTitle(locale),
+    description: locale === 'sv' ? 'Recept, tillagning och portionsberäkning för skolköket.' :
+      'Công thức, quy trình và định lượng cho bếp trường học.',
+  };
+}
+
 export const viewport: Viewport = {
   width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#153e34",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = getLocale((await cookies()).get(LOCALE_COOKIE)?.value);
   return (
-    <html lang="vi">
-      <body className="antialiased">{children}</body>
+    <html lang={locale}>
+      <body className="antialiased"><LocaleProvider initialLocale={locale}>{children}</LocaleProvider></body>
     </html>
   );
 }
