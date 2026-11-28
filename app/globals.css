@@ -79,3 +79,8 @@
 @media (prefers-reduced-motion: reduce) {
   .loading-spinner { animation: none; }
 }
+
+.recipe-photo-ai {
+  object-fit: contain;
+  background: var(--canvas);
+}
