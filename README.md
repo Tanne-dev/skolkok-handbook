@@ -18,7 +18,7 @@ This branch uses **Next.js on Vercel + Supabase Auth, Postgres and private Stora
    - `SKOLKOK_OWNER_EMAIL` (the confirmed owner's email)
 6. Redeploy. Sign in and verify a recipe and image can be saved, reloaded and backed up.
 
-No service-role key is required. APIs verify the owner with Supabase Auth; row-level security and the private image bucket additionally restrict access by user UUID and the member allowlist. Missing configuration leaves the app closed with a setup message.
+No service-role key is required. APIs verify approved emails with Supabase Auth; row-level security and the private image bucket additionally restrict access by user UUID and the member allowlist. Missing configuration leaves the app closed with a setup message.
 
 ## Local commands
 
@@ -59,3 +59,18 @@ generation fails, use the separate image button to retry. Nutrition notes are qu
 requires verified ingredient data. Use **Cùng cỡ với suất gốc** to scale a
 recipe without entering school portion factors. The calculator runs locally
 without calling OpenRouter.
+
+## Share one recipe
+
+Open a saved recipe and choose **Xuất công thức này**, then download the
+JSON file. The recipient can open **Sao lưu & khôi phục** and import that
+file as a separate copy. A recipe export includes only that recipe and
+its attached photos; it never includes school settings.
+
+To approve another person or your second account on the same deployment,
+create a confirmed Supabase Auth user and add its UUID to
+`skolkok_members`. Set the server-only Vercel variable
+`SKOLKOK_ADDITIONAL_EMAILS` to the approved email addresses, separated by
+commas, and redeploy. Keep public sign-ups disabled. The original
+`SKOLKOK_OWNER_EMAIL` still works. Accounts have separate recipe, image,
+profile, and school settings data.
