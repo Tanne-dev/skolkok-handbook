@@ -71,7 +71,6 @@ export default function DinnerPanel({recipes, loading, failed, onRetry, onOpen}:
                   {matches.length>0 && <span className="fine">
                     {t('Có sẵn: {0}', matches.join(', '))}
                   </span>}
-                  {recipe.image && recipe.imageGenerated && <span className="fine">{t('Ảnh minh họa AI')}</span>}
                 </div>
               </button>
             ))}

@@ -103,7 +103,6 @@ Mô tả một thao tác rõ ràng…|Beskriv ett tydligt tillagningssteg…
 Xóa bước|Ta bort steg
 Tôi đã kiểm tra công thức và các bước nấu.|Jag har kontrollerat receptet och tillagningsstegen.
 Ảnh thành phẩm|Bild av färdig rätt
-Ảnh minh họa AI|AI-illustration
 Thành phẩm|Färdig rätt
 Món ăn khi hoàn thành|Så ser den färdiga rätten ut
 Đổi ảnh|Byt bild
