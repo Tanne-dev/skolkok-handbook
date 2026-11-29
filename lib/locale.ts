@@ -332,6 +332,9 @@ Lưu một món chính hoặc salad để bắt đầu nhận gợi ý bữa t�
 Món có thể nấu tối nay|Rätter att laga ikväll
 Xem gợi ý khác|Visa fler tips
 Có sẵn: {0}|Finns hemma: {0}
+Xóa nguyên liệu đã nhập|Rensa ingrediensfältet
+Mở công thức: {0}|Öppna recept: {0}
+Xem công thức|Visa recept
 Tính lượng nguyên liệu theo số suất bạn muốn nấu.|Beräkna ingredienserna utifrån hur många portioner du vill laga.
 Công thức gốc: {0} suất|Originalrecept: {0} portioner
 Nhập số suất bạn muốn nấu.|Ange hur många portioner du vill laga.
