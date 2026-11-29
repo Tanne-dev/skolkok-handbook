@@ -44,7 +44,7 @@ export async function POST(request: Request) {
       'Camera directly above the food, pointing straight down at 90 degrees. The camera sensor is parallel to the table. Use a true overhead flat lay with no tilted, angled or side view.',
       'Center one serving plate, bowl or tray and show its entire rim with a little clear space on every side. Let the food fill most of the serving vessel.',
       'Use soft directional daylight and sharp focus across the dish so individual ingredients, browning, grains, crumbs and sauce texture are visible where present. Choose a matte neutral surface with minimal shadows.',
-      'Show the listed ingredients and cooking style as served in a Swedish school kitchen. Do not add unlisted garnish, sides or sauces. No people, letters or logos.',
+      'Show the listed ingredients and cooking style as served at a home dinner. Do not add unlisted garnish, sides or sauces. No people, letters or logos.',
       JSON.stringify(input.data),
     ].join('\n');
 

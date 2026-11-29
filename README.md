@@ -1,6 +1,6 @@
-# Skolkök — Vercel edition
+# My cooking Book
 
-Private school-kitchen handbook: recipes, editable cooking steps, photo OCR, quantities, profile, backup/restore, and iPhone home-screen metadata.
+Private cooking notebook with editable recipes, recipe photo analysis, serving-size scaling, dinner suggestions and backup/restore.
 
 ## Runtime
 
@@ -35,7 +35,7 @@ Vercel: framework Next.js, root repository root, build `npm run build`, output `
 
 ## Move existing data safely
 
-Keep the original app running until migration is verified. In the old app, use **Sao lưu & khôi phục → Xuất sao lưu** to export recipes, school settings and images. In the new app, sign in and restore that file, selecting school settings if desired. Existing recipes are preserved. Retry within the same restore session is idempotent. A fresh import creates new recipe IDs, so do not import a completed backup twice.
+Keep the original app running until migration is verified. In the old app, use **Sao lưu & khôi phục → Xuất sao lưu** to export recipes and images. In the new app, sign in and restore that file. Legacy files can still be imported. Existing recipes are preserved. Retry within the same restore session is idempotent. A fresh import creates new recipe IDs, so do not import a completed backup twice.
 
 The backup format does not include the profile/avatar; set these again in the new app. Compare recipe counts, open several images, verify quantities, and export a fresh backup before switching daily usage. The old home-screen icon opens the old URL; add the Vercel URL as a new Safari home-screen app after validation.
 
@@ -56,8 +56,8 @@ override it with a model that supports image input and structured outputs.
 OpenRouter only when clicked. It fills the editable draft and generates a finished-dish illustration after
 successful analysis, preserving any uploaded finished-dish photo. If image
 generation fails, use the separate image button to retry. Nutrition notes are qualitative; numeric nutrition
-requires verified ingredient data. Use **Cùng cỡ với suất gốc** to scale a
-recipe without entering school portion factors. The calculator runs locally
+requires verified ingredient data. Use **Tính nguyên liệu** to scale a
+recipe by entering the number of portions you want to cook. The calculator runs locally
 without calling OpenRouter.
 
 ## Share one recipe
@@ -65,7 +65,7 @@ without calling OpenRouter.
 Open a saved recipe and choose **Xuất công thức này**, then download the
 JSON file. The recipient can open **Sao lưu & khôi phục** and import that
 file as a separate copy. A recipe export includes only that recipe and
-its attached photos; it never includes school settings.
+its attached photos; no other recipes or account settings are included.
 
 To approve another person or your second account on the same deployment,
 create a confirmed Supabase Auth user and add its UUID to
@@ -73,4 +73,6 @@ create a confirmed Supabase Auth user and add its UUID to
 `SKOLKOK_ADDITIONAL_EMAILS` to the approved email addresses, separated by
 commas, and redeploy. Keep public sign-ups disabled. The original
 `SKOLKOK_OWNER_EMAIL` still works. Accounts have separate recipe, image,
-profile, and school settings data.
+profile, data.
+
+**Gợi ý bữa tối** suggests saved main dishes and salads, optionally ranked by ingredients you have. It does not call OpenRouter.

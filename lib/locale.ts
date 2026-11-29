@@ -48,15 +48,12 @@ Bánh|Bakning
 Sốt|Såser
 Salad|Sallader
 Trang chủ {0}|{0} startsida
-SỔ TAY BẾP TRƯỜNG|SKOLKÖKETS HANDBOK
+SỔ TAY BẾP CỦA TÔI|MIN KÖKSHANDBOK
 KHÔNG GIAN BẾP|KÖKET
 Món ăn hằng ngày|Vardagsrätter
 Bánh, sốt & salad|Bakning, såser och sallader
 Tính nguyên liệu|Beräkna ingredienser
-Định lượng trường|Skolans portionsstorlekar
 Sao lưu & khôi phục|Säkerhetskopiering och återställning
-Bếp trường Malmö|Skolkök i Malmö
-Grundskolan · Lớp 1–9|Grundskolan · Årskurs 1–9
 Hồ sơ của tôi|Min profil
 Sổ tay của bạn|Din handbok
 Công thức|Recept
@@ -152,42 +149,25 @@ Xem ảnh công thức gốc|Visa originalreceptet
 Xóa công thức này khỏi thư viện?|Vill du ta bort receptet från biblioteket?
 Đang xóa công thức…|Tar bort receptet…
 Xóa công thức|Ta bort recept
-GRUNDSKOLAN · LỚP 1–9|GRUNDSKOLAN · ÅRSKURS 1–9
-Định lượng của trường|Skolans portionsstorlekar
-Cập nhật khi bạn có số liệu được trường sử dụng.|Fyll i uppgifterna när du har skolans portionsvärden.
-Hệ số suất ăn theo nhóm lớp|Portionsfaktor per årskursgrupp
-So với một suất của công thức gốc. Hệ số 1 nghĩa là bằng một suất gốc; 0,8 nghĩa là 80%. Đây là hệ số do bạn thiết lập, không phải tiêu chuẩn dinh dưỡng.|Faktorn jämförs med en portion i originalreceptet. 1 motsvarar en hel portion och 0,8 motsvarar 80 procent. Faktorerna anger du själv och de är inga näringsrekommendationer.
-Lớp 1–3|Årskurs 1–3
-Lớp 4–6|Årskurs 4–6
-Lớp 7–9|Årskurs 7–9
 Chưa thiết lập|Inte angivet
-Đang lưu định lượng…|Sparar portionsinställningarna…
-Hệ số phải lớn hơn 0 hoặc để trống.|Faktorn måste vara större än 0 eller lämnas tom.
-Đã lưu định lượng của trường.|Skolans portionsinställningar har sparats.
 Lưu thiết lập|Spara inställningar
 CHUẨN BỊ CHO BỮA ĂN|FÖRBERED MÅLTIDEN
-Từ số học sinh đến lượng cần chuẩn bị.|Beräkna mängden som behövs utifrån antalet elever.
 1. Chọn công thức|1. Välj recept
 Món cần chuẩn bị|Rätt att tillaga
 Chọn một món đã lưu|Välj ett sparat recept
 2. Số suất|2. Antal portioner
 Cách tính|Beräkningssätt
-Theo hệ số từng nhóm lớp|Efter faktor för varje årskursgrupp
-Cùng cỡ với suất gốc|Samma portionsstorlek som i originalreceptet
 Số suất cần nấu|Antal portioner att tillaga
 Hệ số:|Faktor:
 chưa nhập|inte angiven
 Phần dự phòng (%)|Extra marginal (%)
-Cập nhật hệ số từng nhóm lớp|Ändra faktorer för årskursgrupperna
 DANH SÁCH CHUẨN BỊ|FÖRBEREDELSELISTA
 suất cần nấu|portioner att tillaga
 Chọn công thức để xem nguyên liệu.|Välj ett recept för att se ingredienserna.
 Cần nhập số suất gốc trong công thức.|Ange antal portioner i originalreceptet.
-Cần nhập số suất gốc và hệ số cho các nhóm có học sinh.|Ange antal portioner i originalreceptet och faktor för de årskursgrupper som har elever.
 Chưa có nguyên liệu trong công thức.|Receptet har inga ingredienser ännu.
 Nguyên liệu chưa đặt tên|Ingrediens utan namn
 Chưa có định lượng|Mängd saknas
-Lượng gốc × tổng suất quy đổi ÷ số suất gốc × phần dự phòng. Thời gian nấu không tự nhân theo số suất.|Mängd i originalreceptet × omräknat portionsantal ÷ originalets portionsantal, plus eventuell marginal. Tillagningstiden räknas inte om automatiskt.
 THƯ VIỆN CÔNG THỨC|RECEPTBIBLIOTEK
 Thư viện công thức|Receptbibliotek
 Những công thức nhỏ làm nên bữa ăn trọn vẹn.|Recepten som gör måltiden komplett.
@@ -234,10 +214,10 @@ Nội dung công thức vượt 4 MB. Hãy chia nhỏ tệp sao lưu.|Receptinne
 Khôi phục hoàn tất. Đã thêm {0} công thức; công thức hiện có được giữ nguyên.|Återställningen är klar. {0} recept har lagts till. Befintliga recept har behållits.
 Bạn có thể bấm khôi phục lại; app không tạo trùng công thức trong lần thử này.|Du kan försöka igen utan att skapa dubbletter för den här importen.
 GIỮ MỘT BẢN CHO RIÊNG BẠN|SPARA EN EGEN KOPIA
-Tải toàn bộ công thức, ảnh và thông số trường về thiết bị.|Ladda ner alla recept, bilder och skolans inställningar till din enhet.
+Tải toàn bộ công thức và ảnh về thiết bị.|Ladda ner alla recept och bilder till din enhet.
 Vui lòng giữ trang mở.|Låt sidan vara öppen.
 Tạo bản sao lưu|Skapa säkerhetskopia
-Bao gồm tên món, các bước, nguyên liệu, ghi chú, ảnh gốc, ảnh thành phẩm và thông số đã lưu của trường.|Innehåller recept, ingredienser, tillagningssteg, anteckningar, bilder och skolans sparade portionsinställningar.
+Bao gồm tên món, các bước, nguyên liệu, ghi chú, ảnh gốc và ảnh thành phẩm.|Innehåller rättens namn, tillagningssteg, ingredienser, anteckningar och bilder.
 Chuẩn bị bản sao lưu|Förbered säkerhetskopia
 Tải tệp sao lưu|Ladda ner säkerhetskopian
 Sau khi tải, kiểm tra tệp trong thư mục tải xuống. Bạn có thể tự lưu tệp này vào Google Drive. App chưa tự động đồng bộ Drive.|Du hittar filen bland dina nedladdningar. Du kan själv spara den på Google Drive.
@@ -252,7 +232,6 @@ Ngày tạo:|Skapad:
 Công thức sẽ được thêm dưới dạng bản sao, giữ nguyên tên và nội dung. Công thức đang có trong thư viện không bị ghi đè hoặc xóa.|Recepten läggs till som kopior och behåller namn och innehåll. Dina befintliga recept finns kvar.
 Và|Och
 công thức khác.|recept till.
-Thay thông số trường hiện tại bằng thông số trong bản sao lưu|Ersätt skolans nuvarande inställningar med inställningarna i säkerhetskopian
 Nhập công thức|Importera recept
 Khôi phục {0} công thức|Återställ {0} recept
 Hủy|Avbryt
@@ -263,8 +242,7 @@ KHÔNG GIAN CỦA BẠN|DITT KÖK
 Một chút dấu ấn riêng cho sổ tay bếp.|Gör kökshandboken till din egen.
 Đã lưu hồ sơ và ảnh đại diện.|Profil och profilbild har sparats.
 Tên của bạn|Ditt namn
-Sổ tay bếp trường|Skolkökets handbok
-Malmö, Thụy Điển|Malmö, Sverige
+Sổ tay bếp của tôi|Min kökshandbok
 Thông tin cá nhân|Personuppgifter
 Tên hiển thị|Visningsnamn
 Chọn ảnh đại diện|Välj profilbild
@@ -276,7 +254,7 @@ Email|E-post
 Mật khẩu|Lösenord
 Đăng nhập|Logga in
 Đang đăng nhập…|Loggar in…
-Sổ tay bếp trường của bạn.|Din handbok för skolköket.
+Sổ tay bếp của bạn.|Din egen kökshandbok.
 Bản Vercel đang được kết nối dữ liệu. Bạn hãy tiếp tục sử dụng|Vercel-versionen inväntar databasanslutning. Använd
 sổ tay hiện tại|den nuvarande handboken
 Đang tải {0}…|Laddar {0}…
@@ -341,7 +319,24 @@ Tải ảnh chưa thành công. Vui lòng thử lại.|Bilden kunde inte laddas 
 Thiếu dữ liệu phản hồi. Vui lòng thử lại.|Svaret saknar data. Försök igen.
 Failed to fetch|Nätverksfel. Försök igen.
 Load failed|Nätverksfel. Försök igen.
-Forbidden|Åtkomst nekad.`.split('\n').map(line => {
+Forbidden|Åtkomst nekad.
+Gợi ý bữa tối|Middagstips
+Chọn từ các công thức bạn đã lưu trong sổ tay.|Välj bland recepten du har sparat i din handbok.
+Tối nay bạn muốn ăn gì?|Vad vill du äta ikväll?
+Loại món|Typ av rätt
+Món chính và salad|Huvudrätter och sallader
+Món chính|Huvudrätter
+Nguyên liệu bạn có (không bắt buộc)|Ingredienser du har hemma (valfritt)
+Ví dụ: cá hồi, khoai tây|Till exempel: lax, potatis
+Chưa tìm thấy món phù hợp. Hãy đổi loại món hoặc thử nguyên liệu khác.|Inga passande recept hittades. Byt typ av rätt eller prova andra ingredienser.
+Lưu một món chính hoặc salad để bắt đầu nhận gợi ý bữa tối.|Spara en huvudrätt eller sallad för att få middagstips.
+Món có thể nấu tối nay|Rätter att laga ikväll
+Xem gợi ý khác|Visa fler tips
+Có sẵn: {0}|Finns hemma: {0}
+Tính lượng nguyên liệu theo số suất bạn muốn nấu.|Beräkna ingredienserna utifrån hur många portioner du vill laga.
+Công thức gốc: {0} suất|Originalrecept: {0} portioner
+Nhập số suất bạn muốn nấu.|Ange hur många portioner du vill laga.
+Thời gian nấu không tự thay đổi khi đổi số suất.|Tillagningstiden ändras inte automatiskt när du ändrar antalet portioner.`.split('\n').map(line => {
     const separator = line.indexOf('|');
     return [line.slice(0, separator), line.slice(separator + 1)] as const;
   }),

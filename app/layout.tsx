@@ -24,8 +24,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...appMetadata,
     title: APP_NAME,
-    description: locale === 'sv' ? 'Recept, tillagning och portionsberäkning för skolköket.' :
-      'Công thức, quy trình và định lượng cho bếp trường học.',
+    description: locale === 'sv' ? 'Dina recept, portionsberäkning och middagstips.' :
+      'Công thức, định lượng theo số suất và gợi ý bữa tối của bạn.',
   };
 }
 
