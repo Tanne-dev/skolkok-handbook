@@ -335,6 +335,13 @@ Có sẵn: {0}|Finns hemma: {0}
 Xóa nguyên liệu đã nhập|Rensa ingrediensfältet
 Mở công thức: {0}|Öppna recept: {0}
 Xem công thức|Visa recept
+Vòng quay bữa tối|Middagshjulet
+Để vòng quay chọn giúp bạn một món.|Låt hjulet välja en rätt åt dig.
+Quay chọn món|Snurra hjulet
+Đang quay…|Snurrar…
+Quay món khác|Snurra igen
+Tối nay ăn|Kvällens rätt
+Tối nay ăn: {0}|Kvällens rätt: {0}
 Tính lượng nguyên liệu theo số suất bạn muốn nấu.|Beräkna ingredienserna utifrån hur många portioner du vill laga.
 Công thức gốc: {0} suất|Originalrecept: {0} portioner
 Nhập số suất bạn muốn nấu.|Ange hur många portioner du vill laga.

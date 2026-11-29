@@ -5,6 +5,7 @@ import Image from 'next/image';
 import {ArrowUpRight, Moon, RotateCw, Salad, Search, Utensils, X} from 'lucide-react';
 import {dinnerPage, findDinnerOptions, type DinnerKind} from '../lib/dinner';
 import type {Recipe} from '../lib/recipe';
+import DinnerWheel from './dinner-wheel';
 import LoadingStatus from './loading-status';
 import {useLocale} from './locale-provider';
 import './dinner-panel.css';
@@ -26,7 +27,8 @@ export default function DinnerPanel({recipes, loading, failed, onRetry, onOpen}:
   const [kind, setKind] = useState<DinnerKind>('all');
   const [available, setAvailable] = useState('');
   const [page, setPage] = useState(0);
-  const {items, hasMore} = dinnerPage(findDinnerOptions(recipes, kind, available), page);
+  const options = findDinnerOptions(recipes, kind, available);
+  const {items, hasMore} = dinnerPage(options, page);
 
   function changeIngredients(value: string) {
     setAvailable(value);
@@ -69,6 +71,9 @@ export default function DinnerPanel({recipes, loading, failed, onRetry, onOpen}:
           </div>
         </div>
       </header>
+
+      {!loading && !failed && options.length > 0 &&
+        <DinnerWheel key={`${kind}:${available}`} options={options} onOpen={onOpen}/>}
 
       <section aria-labelledby="dinner-results-title">
         <div className="dinner-results-heading">
