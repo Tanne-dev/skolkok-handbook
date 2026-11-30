@@ -1,0 +1,41 @@
+'use client';
+
+import {intlLocale} from '../lib/locale';
+import type {Nutrition} from '../lib/recipe';
+import {useLocale} from './locale-provider';
+
+const nutrients = [
+  {key: 'energy', label: 'Năng lượng', unit: 'kcal'},
+  {key: 'protein', label: 'Chất đạm', unit: 'g'},
+  {key: 'carbs', label: 'Carbohydrate', unit: 'g'},
+  {key: 'fat', label: 'Chất béo', unit: 'g'},
+  {key: 'fiber', label: 'Chất xơ', unit: 'g'},
+] as const;
+
+export default function RecipeNutrition({value, onChange}: {
+  value?: Nutrition;
+  onChange?: (value: Nutrition) => void;
+}) {
+  const {locale, t} = useLocale();
+  const displayed = nutrients.filter(({key}) => value?.[key] !== undefined && value[key] !== '');
+  const number = new Intl.NumberFormat(intlLocale(locale), {maximumSignificantDigits: 6});
+
+  return <section className="panel recipe-nutrition" aria-label={t('Dinh dưỡng mỗi suất')}>
+    <h2>{t('Dinh dưỡng mỗi suất')}</h2>
+    {onChange ? <>
+      <p className="muted">{t('Nhập số liệu bạn có cho một suất. Có thể để trống mục chưa biết.')}</p>
+      <div className="nutrition-fields">
+        {nutrients.map(({key, label, unit}) => <label key={key}>{t(label)} ({unit})
+          <input type="number" min="0" step="any" inputMode="decimal" value={value?.[key] ?? ''}
+            onChange={event => onChange({...value, [key]: event.target.value})}/>
+        </label>)}
+      </div>
+    </> : displayed.length ? (
+      <dl className="nutrition-values">
+        {displayed.map(({key, label, unit}) => <div key={key}>
+          <dt>{t(label)}</dt><dd>{number.format(Number(value?.[key]))} {unit}</dd>
+        </div>)}
+      </dl>
+    ) : <p className="muted">{t('Chưa có số liệu dinh dưỡng. Bấm Chỉnh sửa để bổ sung.')}</p>}
+  </section>;
+}

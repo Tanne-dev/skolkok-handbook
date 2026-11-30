@@ -113,3 +113,32 @@ label.activity-item { cursor: pointer; }
   justify-content: center;
   margin-top: 20px;
 }
+
+.portion-plan-fields,
+.nutrition-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 12px;
+}
+.portion-plan-fields { max-width: 430px; }
+.portion-plan-fields label,
+.nutrition-fields label { margin: 0; }
+.portion-plan-fields input,
+.nutrition-fields input { min-height: 44px; font-size: 1rem; }
+.portion-plan-total {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #edf4ea;
+  color: var(--forest-deep);
+  font-weight: 650;
+}
+.nutrition-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.nutrition-values div { min-width: 0; padding: 10px; border-radius: 10px; background: var(--canvas); }
+.nutrition-values dt { font-size: .85rem; }
+.nutrition-values dd { margin: 4px 0 0; font-size: 1.05rem; font-weight: 700; }

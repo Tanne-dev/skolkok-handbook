@@ -328,6 +328,25 @@ Yêu thích|Favoriter
 Tài khoản|Konto
 Bắt đầu nấu|Börja laga
 Danh sách đi chợ|Inköpslista
+Thêm hộp cơm|Lägg till matlåda
+Bữa tối và hộp cơm|Middag och matlådor
+Suất bữa tối|Portioner till middagen
+Hộp cơm mang theo|Antal matlådor
+{0} suất tối + 1 hộp cơm = {1} suất|{0} till middagen + 1 matlåda = {1} portioner
+{0} suất tối + {1} hộp cơm = {2} suất|{0} till middagen + {1} matlådor = {2} portioner
+Tổng cộng {0} suất|Totalt {0} portioner
+Nhập số suất tối và số hộp cơm hợp lệ.|Ange ett giltigt antal middagsportioner och matlådor.
+Nhập số suất gốc trong công thức để tính lượng cho bữa tối và hộp cơm.|Fyll i antalet portioner i originalreceptet för att beräkna mängden till middagen och matlådorna.
+Chia riêng 1 hộp cơm cho ngày mai.|Lägg undan en matlåda till i morgon.
+Chia riêng {0} hộp cơm cho ngày mai.|Lägg undan {0} matlådor till i morgon.
+Dinh dưỡng mỗi suất|Näring per portion
+Nhập số liệu bạn có cho một suất. Có thể để trống mục chưa biết.|Fyll i värdena för en portion. Lämna det du inte vet tomt.
+Chưa có số liệu dinh dưỡng. Bấm Chỉnh sửa để bổ sung.|Näringsvärden saknas. Välj Redigera för att lägga till dem.
+Năng lượng|Energi
+Chất đạm|Protein
+Carbohydrate|Kolhydrater
+Chất béo|Fett
+Chất xơ|Fiber
 Về công thức|Tillbaka till receptet
 Bước {0} / {1}|Steg {0} av {1}
 Quay lại|Föregående

@@ -4,11 +4,13 @@ import {useEffect, useRef, useState} from 'react';
 import {ArrowLeft, ArrowRight, Check, ListChecks} from 'lucide-react';
 import {ingredientAmount} from '../lib/ingredient-display';
 import {scaleIngredients, type Recipe} from '../lib/recipe';
+import {plannedServings, portionCount, type PortionPlan} from '../lib/portion-plan';
+import PortionPlanFields from './portion-plan-fields';
 import {useLocale} from './locale-provider';
 
 export type RecipeActivityMode = 'cook' | 'shopping';
 
-type Progress = {index?: number; step?: string; portions?: string; checked?: number[]; list?: string};
+type Progress = {index?: number; step?: string; checked?: number[]; list?: string};
 
 function readProgress(key: string): Progress {
   try {
@@ -26,10 +28,12 @@ function storeProgress(key: string, progress: Progress) {
   }
 }
 
-export default function RecipeActivity({recipe, ownerId, mode, onClose}: {
+export default function RecipeActivity({recipe, ownerId, mode, plan, onPlanChange, onClose}: {
   recipe: Recipe;
   ownerId: string;
   mode: RecipeActivityMode;
+  plan: PortionPlan;
+  onPlanChange: (plan: PortionPlan) => void;
   onClose: () => void;
 }) {
   const {locale, t} = useLocale();
@@ -39,19 +43,22 @@ export default function RecipeActivity({recipe, ownerId, mode, onClose}: {
   const [index, setIndex] = useState(() =>
     typeof saved.index === 'number' && Number.isInteger(saved.index) && saved.index >= 0 &&
       saved.index < steps.length && steps[saved.index] === saved.step ? saved.index : 0);
-  const [portions, setPortions] = useState(() =>
-    typeof saved.portions === 'string' ? saved.portions : recipe.base);
   const [ingredientsOpen, setIngredientsOpen] = useState(mode === 'shopping');
   const [finished, setFinished] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
-  const scaled = scaleIngredients(recipe, Number(portions));
+  const total = plannedServings(plan);
+  const boxes = portionCount(plan.lunchboxes) ?? 0;
+  const scaled = total === null ? null : scaleIngredients(recipe, total);
   const rows = recipe.ingredients.map((ingredient, i) => ({
     ...ingredient,
     quantity: scaled ? scaled[i].total : ingredient.amount.trim() ? Number(ingredient.amount) : null,
   }));
-  const listKey = JSON.stringify([scaled ? portions : '', recipe.ingredients]);
-  const [checked, setChecked] = useState<number[]>(() =>
-    saved.list === listKey && Array.isArray(saved.checked) ? saved.checked : []);
+  const listKey = JSON.stringify([scaled ? String(total) : '', recipe.ingredients]);
+  const [checklist, setChecklist] = useState(() => ({
+    list: saved.list,
+    checked: Array.isArray(saved.checked) ? saved.checked : [],
+  }));
+  const checked = checklist.list === listKey ? checklist.checked : [];
   const canScale = Number(recipe.base) > 0;
 
   useEffect(() => {
@@ -60,24 +67,19 @@ export default function RecipeActivity({recipe, ownerId, mode, onClose}: {
 
   function move(next: number) {
     setIndex(next);
-    storeProgress(key, {index: next, step: steps[next], portions});
-  }
-
-  function changePortions(value: string) {
-    setPortions(value);
-    setChecked([]);
-    storeProgress(key, {index, step: steps[index], portions: value});
+    storeProgress(key, {index: next, step: steps[next]});
   }
 
   function tick(position: number) {
     const next = checked.includes(position) ? checked.filter(item => item !== position) : [...checked, position];
-    setChecked(next);
-    storeProgress(key, {portions, list: listKey, checked: next});
+    const updates = {list: listKey, checked: next};
+    setChecklist(updates);
+    storeProgress(key, updates);
   }
 
   function finish() {
     setFinished(true);
-    storeProgress(key, {portions});
+    storeProgress(key, {});
   }
 
   return (
@@ -91,10 +93,15 @@ export default function RecipeActivity({recipe, ownerId, mode, onClose}: {
       </div>
 
       {mode === 'cook' && (finished ? (
+        <>
         <div className="activity-finished">
           <Check size={26} aria-hidden="true"/>
           <span>{t('Chúc bạn ngon miệng!')}</span>
         </div>
+        {boxes > 0 && <p className="portion-plan-total">
+          {t(boxes === 1 ? 'Chia riêng 1 hộp cơm cho ngày mai.' : 'Chia riêng {0} hộp cơm cho ngày mai.', boxes)}
+        </p>}
+        </>
       ) : (
         <>
           <p className="activity-step">{steps[index]}</p>
@@ -117,12 +124,9 @@ export default function RecipeActivity({recipe, ownerId, mode, onClose}: {
         </>
       ))}
       <div id="activity-ingredients" className="activity-ingredients" hidden={!ingredientsOpen || finished}>
-        {canScale && <label className="activity-servings">{t('Số người ăn')}
-          <input type="number" min="1" step="1" inputMode="numeric" value={portions}
-            onChange={event => changePortions(event.target.value)}/>
-        </label>}
-        {canScale && !scaled && <p role="status">{t('Nhập số suất bạn muốn nấu.')}</p>}
-        {!canScale && <p>{t('Danh sách đang hiển thị lượng gốc của công thức.')}</p>}
+        <PortionPlanFields plan={plan} onChange={onPlanChange}/>
+        {total === null && <p role="status">{t('Nhập số suất tối và số hộp cơm hợp lệ.')}</p>}
+        {!canScale && <p>{t('Nhập số suất gốc trong công thức để tính lượng cho bữa tối và hộp cơm.')}</p>}
         <ul className="activity-list">
           {rows.map((row, i) => {
             const amount = row.quantity === null ? t('Chưa có định lượng') :
