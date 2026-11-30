@@ -1,11 +1,12 @@
 'use client';
+import RevealImage from './reveal-image';
 import LoadingStatus from './loading-status';
 import {useLocale} from './locale-provider';
 import {IMAGE_FILE_ACCEPT,uploadImage} from '../lib/upload';
 import {useState} from 'react';
 import {Camera,Save,Check,UserRound} from 'lucide-react';
 import type {Profile} from '../lib/profile';
-export function Avatar({profile,large=false}:{profile:Profile;large?:boolean}){const {t}=useLocale();const [failed,setFailed]=useState('');return <span className={'avatar '+(large?'avatar-large':'')}>{profile.avatar&&failed!==profile.avatar?<img src={profile.avatar} alt={t("Ảnh đại diện của {0}", profile.name)} onError={()=>setFailed(profile.avatar)}/>:<span aria-label={t("Ảnh đại diện {0}", profile.name)}>{profile.name.trim().split(/\s+/).slice(0,2).map(s=>s.charAt(0)).join('').toLocaleUpperCase()}</span>}</span>;}
+export function Avatar({profile,large=false}:{profile:Profile;large?:boolean}){const {t}=useLocale();const [failed,setFailed]=useState('');return <span className={'avatar '+(large?'avatar-large':'')}>{profile.avatar&&failed!==profile.avatar?<RevealImage width={large ? 100 : 40} height={large ? 100 : 40} unoptimized src={profile.avatar} alt={t("Ảnh đại diện của {0}", profile.name)} onError={()=>setFailed(profile.avatar)}/>:<span aria-label={t("Ảnh đại diện {0}", profile.name)}>{profile.name.trim().split(/\s+/).slice(0,2).map(s=>s.charAt(0)).join('').toLocaleUpperCase()}</span>}</span>;}
 export default function ProfilePanel({profile,onSaved}:{profile:Profile;onSaved:(p:Profile)=>void}){const {t}=useLocale();const [name,setName]=useState(profile.name),[avatar,setAvatar]=useState(profile.avatar),[busy,setBusy]=useState(''),[error,setError]=useState(''),[saved,setSaved]=useState(false);
 async function upload(file:File){setError('');setSaved(false);setBusy('Đang tải ảnh…');try{const d=await uploadImage(file);setAvatar(d.url);}catch(e){setError((e as Error).message);}finally{setBusy('');}}
 async function save(){setBusy('Đang lưu…');setError('');setSaved(false);try{const r=await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name.trim(),avatar})});const d:any=await r.json();if(!r.ok)throw Error(d.error);onSaved(d);setSaved(true);}catch(e){setError((e as Error).message);}finally{setBusy('');}}

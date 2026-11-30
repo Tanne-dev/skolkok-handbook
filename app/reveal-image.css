@@ -1,0 +1,18 @@
+.reveal-image[data-image-state="loading"] {
+  opacity: 0;
+}
+
+.reveal-image[data-image-state="loaded"] {
+  animation: reveal-image-in .42s ease-out both;
+}
+
+@keyframes reveal-image-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-image[data-image-state="loaded"] {
+    animation: none;
+  }
+}

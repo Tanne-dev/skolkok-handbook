@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import Image from 'next/image';
+import RevealImage from './reveal-image';
 import {ArrowUpRight, Moon, RotateCw, Salad, Search, Utensils, X} from 'lucide-react';
 import {dinnerPage, findDinnerOptions, type DinnerKind} from '../lib/dinner';
 import type {Recipe} from '../lib/recipe';
@@ -98,7 +98,7 @@ export default function DinnerPanel({recipes, loading, failed, onRetry, onOpen}:
                 <div className="dinner-card">
                   <div className="dinner-photo">
                     {recipe.image ? <DishPhoto src={recipe.image} name={recipe.name}>
-                      <Image src={recipe.image} alt="" fill unoptimized
+                      <RevealImage src={recipe.image} alt="" fill unoptimized
                         sizes={index === 0 ? '(max-width: 950px) 100vw, 55vw' : '(max-width: 950px) 40vw, 20vw'}/>
                     </DishPhoto> :
                       recipe.category === 'Salad' ? <Salad size={38} aria-hidden="true"/> :

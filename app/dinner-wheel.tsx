@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useRef, useState} from 'react';
-import Image from 'next/image';
+import RevealImage from './reveal-image';
 import {ArrowUpRight, ChefHat, Shuffle, Utensils} from 'lucide-react';
 import {pickDinnerOption, type DinnerOption} from '../lib/dinner';
 import type {Recipe} from '../lib/recipe';
@@ -74,7 +74,7 @@ export default function DinnerWheel({options, onOpen}: {
             <div className="dinner-wheel-thumb">
               {winner.recipe.image
                 ? <DishPhoto src={winner.recipe.image} name={winner.recipe.name}>
-                    <Image src={winner.recipe.image} alt="" width={96} height={96} unoptimized/>
+                    <RevealImage src={winner.recipe.image} alt="" width={96} height={96} unoptimized/>
                   </DishPhoto>
                 : <ChefHat size={22} aria-hidden="true"/>}
             </div>

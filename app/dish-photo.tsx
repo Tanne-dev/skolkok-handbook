@@ -1,7 +1,7 @@
 'use client';
 
 import {useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode} from 'react';
-import Image from 'next/image';
+import RevealImage from './reveal-image';
 import {Maximize, Minus, Plus, X, ZoomIn} from 'lucide-react';
 import {useLocale} from './locale-provider';
 import './dish-photo.css';
@@ -67,7 +67,7 @@ export default function DishPhoto({src, name, children}: {
           </div>
           <div ref={viewport} className="dish-viewer-viewport" tabIndex={0} aria-label={t('Ảnh thành phẩm')}>
             <div className="dish-viewer-stage" style={{width: `${zoom * 100}%`, height: `${zoom * 100}%`}}>
-              <Image src={src} alt={name} fill unoptimized sizes="100vw"/>
+              <RevealImage src={src} alt={name} fill unoptimized sizes="100vw"/>
             </div>
           </div>
           <div className="dish-viewer-tools">
