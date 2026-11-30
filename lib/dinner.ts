@@ -9,12 +9,25 @@ function normalize(text: string) {
     .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
+const beefQueries = new Set(['nöt', 'nött', 'nötkött', 'thịt bò']);
+const beefIngredients = [
+  'nötkött', 'nötfärs', 'nötköttfärs', 'nötstek', 'nötfilé', 'nötbog', 'nötinnanlår',
+  'högrev', 'entrecote', 'entrecôte', 'lövbiff', 'ryggbiff', 'rostbiff', 'flankstek',
+  'oxfilé', 'oxbringa', 'oxkind', 'brisket', 'thịt bò',
+];
+
+function matchesIngredient(term: string, ingredient: string) {
+  const searchableTerms = term === 'nötkött' ? beefIngredients : [term];
+  return searchableTerms.some(candidate => ingredient.includes(' ' + candidate + ' '));
+}
+
 export function findDinnerOptions(recipes: Recipe[], kind: DinnerKind, available: string): DinnerOption[] {
   const terms = new Map<string, string>();
   for (const part of available.split(/[,;\n]/)) {
     const label = part.trim();
     const normalized = normalize(label);
-    if (normalized && !terms.has(normalized)) terms.set(normalized, label);
+    const key = beefQueries.has(normalized) ? 'nötkött' : normalized;
+    if (key && !terms.has(key)) terms.set(key, label);
   }
 
   return recipes
@@ -23,7 +36,7 @@ export function findDinnerOptions(recipes: Recipe[], kind: DinnerKind, available
     .map(recipe => {
       const ingredients = recipe.ingredients.map(ingredient => ' ' + normalize(ingredient.name) + ' ');
       const matches = [...terms].filter(([term]) =>
-        ingredients.some(ingredient => ingredient.includes(' ' + term + ' ')))
+        ingredients.some(ingredient => matchesIngredient(term, ingredient)))
         .map(([, label]) => label);
       return {recipe, matches};
     })
