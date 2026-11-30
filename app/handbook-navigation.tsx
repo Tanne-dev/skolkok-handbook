@@ -5,7 +5,7 @@ import {BookOpen, Calculator, ChefHat, ChevronDown, DatabaseBackup, Heart, Moon,
 import {APP_NAME} from '../lib/locale';
 import type {Profile} from '../lib/profile';
 import {LocaleSwitch, useLocale} from './locale-provider';
-import {Avatar} from './profile-panel';
+import Avatar from './avatar';
 import './handbook-use.css';
 
 export type HandbookView = 'library' | 'dinner' | 'favorites' | 'calculator' | 'profile' | 'backup';

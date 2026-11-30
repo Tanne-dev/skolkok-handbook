@@ -319,6 +319,8 @@ Thiếu dữ liệu phản hồi. Vui lòng thử lại.|Svaret saknar data. Fö
 Failed to fetch|Nätverksfel. Försök igen.
 Load failed|Nätverksfel. Försök igen.
 Forbidden|Åtkomst nekad.
+Đang tải mục này…|Läser in…
+Tải thêm công thức|Läs in fler recept
 Gợi ý bữa tối|Middagstips
 Bữa tối|Middag
 Yêu thích|Favoriter

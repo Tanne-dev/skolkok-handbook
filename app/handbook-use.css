@@ -107,3 +107,9 @@ label.activity-item { cursor: pointer; }
   .sidebar.handbook-sidebar nav button { flex-direction: column; }
   .account-menu summary > span:not(.avatar) { display: none; }
 }
+
+.recipe-grid-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
