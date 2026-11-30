@@ -113,7 +113,7 @@
 .dinner-wheel-spin[aria-disabled="true"] { cursor: wait; }
 
 .dinner-wheel-spin:focus-visible,
-.dinner-wheel-winner:focus-visible {
+.dinner-wheel-selection:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 3px;
 }
@@ -144,8 +144,8 @@
   background: #e9e9da;
 }
 
-.dinner-wheel-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.dinner-wheel-selection { display: grid; gap: 3px; min-width: 0; padding-inline-end: 4px; }
+.dinner-wheel-thumb > .dish-photo-trigger > img { width: 100%; height: 100%; object-fit: cover; }
+.dinner-wheel-selection { text-align: start; display: grid; gap: 3px; min-width: 0; padding-inline-end: 4px; }
 .dinner-wheel-selection strong { font: 600 20px/1.14 var(--dinner-serif); overflow-wrap: anywhere; }
 .dinner-wheel-selection > span { display: flex; align-items: center; gap: 4px; color: var(--green); font-size: 11px; font-weight: 700; }
 
@@ -168,4 +168,68 @@
 @media (prefers-reduced-motion: reduce) {
   .dinner-wheel-disc { transition: none; }
   .dinner-wheel-winner { animation: none; }
+}
+
+.dinner-fireworks {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: dinner-fireworks-lifetime 1.65s linear both;
+}
+
+.dinner-firework {
+  position: absolute;
+  top: 34%;
+  left: 24%;
+  --firework-color: #e9a430;
+  --firework-reach: clamp(44px, 13vw, 145px);
+  --firework-delay: 0s;
+}
+
+.dinner-firework:nth-child(2) {
+  top: 26%;
+  left: 73%;
+  --firework-color: #df735e;
+  --firework-reach: clamp(53px, 14vw, 164px);
+  --firework-delay: .16s;
+}
+
+.dinner-firework:nth-child(3) {
+  top: 61%;
+  left: 57%;
+  --firework-color: #3b986a;
+  --firework-reach: clamp(43px, 10vw, 120px);
+  --firework-delay: .36s;
+}
+
+.dinner-firework i {
+  position: absolute;
+  width: 13px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--firework-color);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--firework-color) 70%, transparent);
+  animation: dinner-firework-trail 1.1s cubic-bezier(.16, .68, .25, 1) var(--firework-delay) both;
+}
+
+.dinner-firework i:nth-child(3n) { width: 6px; height: 6px; background: #f7c959; }
+.dinner-firework i:nth-child(even) { --firework-reach: clamp(32px, 9vw, 105px); }
+
+@keyframes dinner-firework-trail {
+  0% { opacity: 0; transform: rotate(var(--trail-angle)) translateX(0) scale(.2); }
+  12% { opacity: 1; }
+  65% { opacity: .76; }
+  100% { opacity: 0; transform: rotate(var(--trail-angle)) translateX(var(--firework-reach)) scale(.25); }
+}
+
+@keyframes dinner-fireworks-lifetime {
+  from { opacity: 1; }
+  88% { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dinner-fireworks { display: none; }
 }

@@ -5,6 +5,8 @@ import Image from 'next/image';
 import {ArrowUpRight, ChefHat, Shuffle, Utensils} from 'lucide-react';
 import {pickDinnerOption, type DinnerOption} from '../lib/dinner';
 import type {Recipe} from '../lib/recipe';
+import DinnerFireworks from './dinner-fireworks';
+import DishPhoto from './dish-photo';
 import {useLocale} from './locale-provider';
 import './dinner-wheel.css';
 
@@ -17,6 +19,7 @@ export default function DinnerWheel({options, onOpen}: {
   const {t} = useLocale();
   const [turn, setTurn] = useState(0);
   const [spinning, setSpinning] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
   const [winner, setWinner] = useState<DinnerOption>();
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -29,6 +32,7 @@ export default function DinnerWheel({options, onOpen}: {
     const selected = pickDinnerOption(options, winner?.recipe.id);
     if (!selected) return;
 
+    setCelebrating(false);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setWinner(selected);
       return;
@@ -41,11 +45,13 @@ export default function DinnerWheel({options, onOpen}: {
       timer.current = null;
       setSpinning(false);
       setWinner(selected);
+      setCelebrating(true);
     }, spinDuration);
   }
 
   return (
     <section className="dinner-wheel-panel" aria-labelledby="dinner-wheel-title">
+      {celebrating && <DinnerFireworks onFinished={() => setCelebrating(false)}/>}
       <div className="dinner-wheel-graphic" aria-hidden="true">
         <span className="dinner-wheel-pointer"/>
         <div className="dinner-wheel-disc" style={{
@@ -64,18 +70,20 @@ export default function DinnerWheel({options, onOpen}: {
         </p>
 
         {winner ? (
-          <button className="dinner-wheel-winner" type="button" onClick={() => onOpen(winner.recipe)}>
-            <span className="dinner-wheel-thumb">
+          <div className="dinner-wheel-winner">
+            <div className="dinner-wheel-thumb">
               {winner.recipe.image
-                ? <Image src={winner.recipe.image} alt="" width={96} height={96} unoptimized/>
+                ? <DishPhoto src={winner.recipe.image} name={winner.recipe.name}>
+                    <Image src={winner.recipe.image} alt="" width={96} height={96} unoptimized/>
+                  </DishPhoto>
                 : <ChefHat size={22} aria-hidden="true"/>}
-            </span>
-            <span className="dinner-wheel-selection">
+            </div>
+            <button className="dinner-wheel-selection" type="button" onClick={() => onOpen(winner.recipe)}>
               <span>{t('Tối nay ăn')}</span>
               <strong>{winner.recipe.name}</strong>
               <span>{t('Xem công thức')} <ArrowUpRight size={14} aria-hidden="true"/></span>
-            </span>
-          </button>
+            </button>
+          </div>
         ) : <p>{t('Để vòng quay chọn giúp bạn một món.')}</p>}
 
         <button type="button" className="dinner-wheel-spin" onClick={spin} aria-disabled={spinning}>

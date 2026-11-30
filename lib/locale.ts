@@ -342,6 +342,11 @@ Quay chọn món|Snurra hjulet
 Quay món khác|Snurra igen
 Tối nay ăn|Kvällens rätt
 Tối nay ăn: {0}|Kvällens rätt: {0}
+Phóng to ảnh món {0}|Förstora bilden av {0}
+Đóng ảnh|Stäng bilden
+Thu nhỏ|Zooma ut
+Phóng to|Zooma in
+Ảnh vừa màn hình|Anpassa bilden till skärmen
 Tính lượng nguyên liệu theo số suất bạn muốn nấu.|Beräkna ingredienserna utifrån hur många portioner du vill laga.
 Công thức gốc: {0} suất|Originalrecept: {0} portioner
 Nhập số suất bạn muốn nấu.|Ange hur många portioner du vill laga.

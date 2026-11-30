@@ -6,6 +6,7 @@ import {ArrowUpRight, Moon, RotateCw, Salad, Search, Utensils, X} from 'lucide-r
 import {dinnerPage, findDinnerOptions, type DinnerKind} from '../lib/dinner';
 import type {Recipe} from '../lib/recipe';
 import DinnerWheel from './dinner-wheel';
+import DishPhoto from './dish-photo';
 import LoadingStatus from './loading-status';
 import {useLocale} from './locale-provider';
 import './dinner-panel.css';
@@ -94,15 +95,17 @@ export default function DinnerPanel({recipes, loading, failed, onRetry, onOpen}:
           <ul className={`dinner-grid${items.length === 1 ? ' dinner-grid-single' : ''}`}>
             {items.map(({recipe, matches}, index) => (
               <li key={recipe.id} className={index === 0 ? 'dinner-lead' : undefined}>
-                <button type="button" className="dinner-card" onClick={() => onOpen(recipe)}
-                  aria-label={t('Mở công thức: {0}', recipe.name)}>
-                  <span className="dinner-photo">
-                    {recipe.image ? <Image src={recipe.image} alt="" fill unoptimized
-                      sizes={index === 0 ? '(max-width: 900px) 100vw, 55vw' : '(max-width: 900px) 40vw, 20vw'}/> :
+                <div className="dinner-card">
+                  <div className="dinner-photo">
+                    {recipe.image ? <DishPhoto src={recipe.image} name={recipe.name}>
+                      <Image src={recipe.image} alt="" fill unoptimized
+                        sizes={index === 0 ? '(max-width: 950px) 100vw, 55vw' : '(max-width: 950px) 40vw, 20vw'}/>
+                    </DishPhoto> :
                       recipe.category === 'Salad' ? <Salad size={38} aria-hidden="true"/> :
                         <Utensils size={38} aria-hidden="true"/>}
-                  </span>
-                  <span className="dinner-caption">
+                  </div>
+                  <button type="button" className="dinner-caption" onClick={() => onOpen(recipe)}
+                    aria-label={t('Mở công thức: {0}', recipe.name)}>
                     <span className="dinner-category">{t(recipe.category === 'Salad' ? 'Salad' : 'Món chính')}</span>
                     <span className="dinner-name">{recipe.name}</span>
                     {matches.length > 0 &&
@@ -110,8 +113,8 @@ export default function DinnerPanel({recipes, loading, failed, onRetry, onOpen}:
                     <span className="dinner-open">
                       <span>{t('Xem công thức')}</span> <ArrowUpRight size={17} aria-hidden="true"/>
                     </span>
-                  </span>
-                </button>
+                  </button>
+                </div>
               </li>
             ))}
           </ul>}
