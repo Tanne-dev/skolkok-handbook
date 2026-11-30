@@ -341,10 +341,27 @@ Chia riêng 1 hộp cơm cho ngày mai.|Lägg undan en matlåda till i morgon.
 Chia riêng {0} hộp cơm cho ngày mai.|Lägg undan {0} matlådor till i morgon.
 Dinh dưỡng mỗi suất|Näring per portion
 Ước tính kcal bằng AI|Uppskatta kcal med AI
+Gợi ý lượng còn thiếu|Föreslå mängder som saknas
+Gửi công thức và ảnh gốc nếu có đến OpenRouter. Mỗi lượt dùng credit.|Receptet och eventuell originalbild skickas till OpenRouter. Varje förslag använder krediter.
+Đang gợi ý định lượng…|Tar fram mängdförslag…
+Chưa thể gợi ý lượng còn thiếu. Vui lòng thử lại.|Kunde inte föreslå mängder. Försök igen.
+Cần từ 1 đến 40 nguyên liệu để gợi ý định lượng.|Mängdförslag kräver mellan 1 och 40 ingredienser.
+Tìm thấy định lượng trong công thức|Mängden hittades i receptet
+Lượng khởi đầu do AI đề xuất|Startmängd föreslagen av AI
+Nêm vừa ăn|Smaka av
+Giữ ghi chú nêm vừa ăn|Behåll noteringen om att smaka av
+Nêm vừa ăn. Nhập lượng đã dùng nếu bạn có cân.|Smaka av. Fyll i mängden du använde om du vägde den.
+Chưa đủ thông tin để đề xuất lượng.|Underlaget räcker inte för ett mängdförslag.
+Kiểm tra lượng cho mẻ gốc. Bạn có thể sửa hoặc xóa mỗi số trước khi áp dụng.|Kontrollera mängderna för hela originalreceptet. Du kan ändra eller rensa varje värde innan du använder det.
+Không đọc được ảnh gốc. Gợi ý dựa trên nội dung công thức đã nhập.|Originalbilden kunde inte läsas. Förslagen bygger på den inskrivna recepttexten.
+Khi áp dụng, muối và tiêu trong cùng một dòng sẽ được tách riêng.|När du använder förslaget delas salt och peppar på samma rad upp.
+Áp dụng vào công thức|Använd i receptet
+Đã cập nhật nguyên liệu trong bản nháp. Bạn có thể tính lại kcal rồi lưu công thức.|Ingredienserna har uppdaterats i utkastet. Du kan beräkna kcal igen och sedan spara receptet.
 Gửi tên và định lượng nguyên liệu đến OpenRouter khi bấm nút. Mỗi lượt dùng credit.|Ingrediensernas namn och mängder skickas till OpenRouter när du trycker på knappen. Varje uppskattning använder krediter.
 Đang ước tính kcal…|Beräknar kcal…
 Chưa thể ước tính kcal.|Kunde inte uppskatta energin.
 Chưa đủ dữ liệu để tính kcal cho cả món. Kiểm tra các nguyên liệu bên dưới.|Det saknas data för att beräkna energin för hela rätten. Kontrollera ingredienserna nedan.
+Ước tính {0} kcal mỗi suất, chưa tính tiêu.|Cirka {0} kcal per portion, utan peppar.
 Ước tính {0} kcal mỗi suất|Cirka {0} kcal per portion
 Xem cách tính theo nguyên liệu|Visa beräkningen per ingrediens
 Chưa có khối lượng để tính kcal|Vikt saknas för energiberäkningen

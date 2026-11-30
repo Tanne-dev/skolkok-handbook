@@ -1,7 +1,7 @@
 'use client';
 
 import {intlLocale} from '../lib/locale';
-import type {Nutrition, Recipe} from '../lib/recipe';
+import type {Ingredient, Nutrition, Recipe} from '../lib/recipe';
 import RecipeEnergy from './recipe-energy';
 import {useLocale} from './locale-provider';
 
@@ -13,10 +13,11 @@ const nutrients = [
   {key: 'fiber', label: 'Chất xơ', unit: 'g'},
 ] as const;
 
-export default function RecipeNutrition({value, onChange, estimateRecipe}: {
+export default function RecipeNutrition({value, onChange, estimateRecipe, onIngredientsChange}: {
   value?: Nutrition;
   onChange?: (value: Nutrition) => void;
   estimateRecipe?: Recipe;
+  onIngredientsChange?: (ingredients: Ingredient[]) => void;
 }) {
   const {locale, t} = useLocale();
   const displayed = nutrients.filter(({key}) => value?.[key] !== undefined && value[key] !== '');
@@ -32,7 +33,7 @@ export default function RecipeNutrition({value, onChange, estimateRecipe}: {
             onChange={event => onChange({...value, [key]: event.target.value, ...(key === 'energy' ? {energyEstimated: false} : {})})}/>
         </label>)}
       </div>
-      {estimateRecipe && <RecipeEnergy recipe={estimateRecipe}
+      {estimateRecipe && <RecipeEnergy recipe={estimateRecipe} onIngredientsChange={onIngredientsChange}
         onApply={energy => onChange({...value, energy, energyEstimated: true})}/>}
     </> : displayed.length ? (
       <dl className="nutrition-values">

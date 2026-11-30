@@ -1,4 +1,4 @@
-export type Ingredient={name:string;amount:string;unit:string};
+export type Ingredient={name:string;amount:string;unit:string;toTaste?:boolean};
 export type Nutrition = Partial<Record<'energy' | 'protein' | 'carbs' | 'fat' | 'fiber', string>> & {energyEstimated?: boolean};
 export type Recipe={id:string;name:string;category:string;date:string;base:string;notes:string;image:string;source:string;raw:string;steps:string[];ingredients:Ingredient[];reviewed:boolean;analysisNotes?:string;imageGenerated?:boolean;nutrition?:Nutrition};
 export function updateRecipe(recipe: Recipe, changes: Partial<Recipe>): Recipe {

@@ -1,6 +1,7 @@
 import {z} from 'zod';
 import {recipeSchema} from '../../../../lib/backup';
 import {energyPerPortion, ingredientWeight, type EnergyRow} from '../../../../lib/energy-estimate';
+import {isPepper, isPlainSalt} from '../../../../lib/ingredient-amounts';
 import {AccessError, requireOwner} from '../../../../lib/supabase/server';
 import {checked, failure, json, sameOrigin} from '../../../../lib/storage';
 
@@ -126,18 +127,16 @@ export async function POST(request: Request) {
     const {base, ingredients} = parsed.data;
 
     const eligible = ingredients.flatMap(({name, amount, unit}, index) =>
-      name.trim() && amount.trim() && Number(amount) > 0 ? [{index, name, amount, unit}] : []);
-    if (!eligible.length) throw new AccessError(400, 'Cần nhập định lượng cho nguyên liệu trước khi ước tính.');
-
-    const catalog = await loadCatalog();
-    const matches = await matchFoods(key, catalog, eligible);
+      name.trim() && !isPlainSalt(name) && amount.trim() && Number(amount) > 0 ? [{index, name, amount, unit}] : []);
+    const catalog = eligible.length ? await loadCatalog() : new Map<number, string>();
+    const matches = eligible.length ? await matchFoods(key, catalog, eligible) : undefined;
     const energyRequests = new Map<number, Promise<number | null>>();
     const rows = await Promise.all(ingredients.map(async (ingredient, index): Promise<EnergyRow> => {
-      const match = matches.get(index);
+      const match = matches?.get(index);
       const grams = ingredientWeight(ingredient, match?.grams ?? null);
       const foodId = match?.foodId;
       const food = foodId ? catalog.get(foodId) ?? null : null;
-      let kcal = grams === 0 ? 0 : null;
+      let kcal = grams === 0 || isPlainSalt(ingredient.name) ? 0 : null;
       if (foodId && food && grams !== null && grams > 0) {
         let request = energyRequests.get(foodId);
         if (!request) {
@@ -148,9 +147,13 @@ export async function POST(request: Request) {
         if (kcalPer100 !== null) kcal = grams * kcalPer100 / 100;
       }
       return {ingredient: ingredient.name, food, grams, kcal,
+        unweighedPepper: !ingredient.amount.trim() && ingredient.toTaste && isPepper(ingredient.name),
         approximateWeight: grams !== null && grams > 0 && !['kg', 'g'].includes(ingredient.unit)};
     }));
-    return json({perPortion: energyPerPortion(rows, Number(base)), rows});
+    const perPortion = energyPerPortion(rows, Number(base));
+    const excludingPepper = rows.some(row => row.unweighedPepper) && rows.some(row => (row.kcal ?? 0) > 0)
+      ? energyPerPortion(rows.filter(row => !row.unweighedPepper), Number(base)) : null;
+    return json({perPortion, excludingPepper, rows});
   } catch (error) {
     return failure(error);
   }

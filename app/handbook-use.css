@@ -157,3 +157,8 @@ label.activity-item { cursor: pointer; }
 .nutrition-estimate-list { margin: 0; padding: 0; list-style: none; }
 .nutrition-estimate-list li { display: grid; gap: 4px; padding: 7px 0; border-top: 1px solid var(--line); }
 .nutrition-estimate-list span { font-size: .85rem; }
+
+.nutrition-amount-suggestions { margin-top: 16px; }
+.nutrition-amount-suggestions label { margin: 0; }
+.nutrition-amount-suggestions input { max-width: 240px; }
+.nutrition-amount-suggestions .primary { margin-top: 12px; }

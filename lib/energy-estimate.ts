@@ -6,10 +6,12 @@ export type EnergyRow = {
   grams: number | null;
   kcal: number | null;
   approximateWeight: boolean;
+  unweighedPepper?: boolean;
 };
 
 export type EnergyEstimate = {
   perPortion: number | null;
+  excludingPepper?: number | null;
   rows: EnergyRow[];
 };
 

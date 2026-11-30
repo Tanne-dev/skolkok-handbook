@@ -129,7 +129,7 @@ export default function RecipeActivity({recipe, ownerId, mode, plan, onPlanChang
         {!canScale && <p>{t('Nhập số suất gốc trong công thức để tính lượng cho bữa tối và hộp cơm.')}</p>}
         <ul className="activity-list">
           {rows.map((row, i) => {
-            const amount = row.quantity === null ? t('Chưa có định lượng') :
+            const amount = row.quantity === null ? t(row.toTaste ? 'Nêm vừa ăn' : 'Chưa có định lượng') :
               ingredientAmount(row.quantity, row.unit, locale);
             const name = row.name || t('Nguyên liệu chưa đặt tên');
             return <li key={i}>

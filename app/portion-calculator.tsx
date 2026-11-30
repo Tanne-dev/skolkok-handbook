@@ -43,7 +43,7 @@ export default function PortionCalculator({recipes, selected, onSelect}: {
             !result.length ? <p>{t('Chưa có nguyên liệu trong công thức.')}</p> :
             result.map((ingredient, index) => <div className="ingredient-read" key={index}>
               <span>{ingredient.name || t('Nguyên liệu chưa đặt tên')}</span>
-              <strong>{ingredient.total === null ? t('Chưa có định lượng') :
+              <strong>{ingredient.total === null ? t(ingredient.toTaste ? 'Nêm vừa ăn' : 'Chưa có định lượng') :
                 ingredientAmount(ingredient.total, ingredient.unit, locale)}</strong>
             </div>)}
           <p className="fine">{t('Thời gian nấu không tự thay đổi khi đổi số suất.')}</p>
