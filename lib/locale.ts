@@ -340,6 +340,22 @@ Nhập số suất gốc trong công thức để tính lượng cho bữa tối
 Chia riêng 1 hộp cơm cho ngày mai.|Lägg undan en matlåda till i morgon.
 Chia riêng {0} hộp cơm cho ngày mai.|Lägg undan {0} matlådor till i morgon.
 Dinh dưỡng mỗi suất|Näring per portion
+Ước tính kcal bằng AI|Uppskatta kcal med AI
+Gửi tên và định lượng nguyên liệu đến OpenRouter khi bấm nút. Mỗi lượt dùng credit.|Ingrediensernas namn och mängder skickas till OpenRouter när du trycker på knappen. Varje uppskattning använder krediter.
+Đang ước tính kcal…|Beräknar kcal…
+Chưa thể ước tính kcal.|Kunde inte uppskatta energin.
+Chưa đủ dữ liệu để tính kcal cho cả món. Kiểm tra các nguyên liệu bên dưới.|Det saknas data för att beräkna energin för hela rätten. Kontrollera ingredienserna nedan.
+Ước tính {0} kcal mỗi suất|Cirka {0} kcal per portion
+Xem cách tính theo nguyên liệu|Visa beräkningen per ingrediens
+Chưa có khối lượng để tính kcal|Vikt saknas för energiberäkningen
+Chưa tìm được dữ liệu kcal phù hợp|Passande energidata saknas
+Dữ liệu dinh dưỡng từ|Näringsdata från
+Dùng kcal ước tính|Använd uppskattat värde
+Nguồn của kcal ước tính|Källa för uppskattat energivärde
+Chưa tải được dữ liệu Livsmedelsverket.|Kunde inte läsa in Livsmedelsverkets data.
+Chưa nhận diện được nguyên liệu bằng AI. Vui lòng thử lại.|AI kunde inte matcha ingredienserna. Försök igen.
+Cần số suất gốc và từ 1 đến 40 nguyên liệu để ước tính.|Fyll i antalet originalportioner och mellan 1 och 40 ingredienser.
+Cần nhập định lượng cho nguyên liệu trước khi ước tính.|Fyll i mängderna för ingredienserna för att beräkna energin.
 Nhập số liệu bạn có cho một suất. Có thể để trống mục chưa biết.|Fyll i värdena för en portion. Lämna det du inte vet tomt.
 Chưa có số liệu dinh dưỡng. Bấm Chỉnh sửa để bổ sung.|Näringsvärden saknas. Välj Redigera för att lägga till dem.
 Năng lượng|Energi

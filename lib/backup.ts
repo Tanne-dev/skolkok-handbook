@@ -7,6 +7,7 @@ const nutritionSchema = z.object({
   carbs: numberText.optional(),
   fat: numberText.optional(),
   fiber: numberText.optional(),
+  energyEstimated: z.boolean().optional(),
 });
 export const recipeSchema=z.object({id:z.string().uuid(),name:z.string().min(1).max(500),category:z.enum(['Món hằng ngày','Bánh','Sốt','Salad']),date:z.string().max(20),base:numberText,notes:z.string().max(30000),image:z.union([z.literal(''),filePath]),source:z.union([z.literal(''),filePath]),raw:z.string().max(100000),steps:z.array(z.string().max(30000)).max(500),ingredients:z.array(z.object({name:z.string().max(500),amount:numberText,unit:z.enum(['g','kg','ml','l','cái','quả','phần'])})).max(500),reviewed:z.boolean(),analysisNotes:z.string().max(12000).optional(),imageGenerated:z.boolean().optional(),nutrition:nutritionSchema.optional()});
 export const snapshotSchema=z.object({format:z.literal('skolkok-backup'),version:z.literal(1),createdAt:z.string().datetime(),recipes:z.array(recipeSchema).max(500)});

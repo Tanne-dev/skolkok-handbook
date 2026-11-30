@@ -142,3 +142,18 @@ label.activity-item { cursor: pointer; }
 .nutrition-values div { min-width: 0; padding: 10px; border-radius: 10px; background: var(--canvas); }
 .nutrition-values dt { font-size: .85rem; }
 .nutrition-values dd { margin: 4px 0 0; font-size: 1.05rem; font-weight: 700; }
+
+.nutrition-estimator { margin-top: 16px; }
+.nutrition-estimator button { min-height: 44px; }
+.nutrition-estimate-result {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #edf4ea;
+}
+.nutrition-estimate-result > p:first-child { margin-top: 0; font-weight: 650; }
+.nutrition-estimate-result summary { cursor: pointer; min-height: 44px; padding: 12px 0; }
+.nutrition-estimate-list { margin: 0; padding: 0; list-style: none; }
+.nutrition-estimate-list li { display: grid; gap: 4px; padding: 7px 0; border-top: 1px solid var(--line); }
+.nutrition-estimate-list span { font-size: .85rem; }
