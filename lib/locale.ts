@@ -320,6 +320,25 @@ Failed to fetch|Nätverksfel. Försök igen.
 Load failed|Nätverksfel. Försök igen.
 Forbidden|Åtkomst nekad.
 Gợi ý bữa tối|Middagstips
+Bữa tối|Middag
+Yêu thích|Favoriter
+Điều hướng chính|Huvudmeny
+Tài khoản|Konto
+Bắt đầu nấu|Börja laga
+Danh sách đi chợ|Inköpslista
+Về công thức|Tillbaka till receptet
+Bước {0} / {1}|Steg {0} av {1}
+Quay lại|Föregående
+Tiếp theo|Nästa
+Xem nguyên liệu|Visa ingredienser
+Ẩn nguyên liệu|Dölj ingredienser
+Số người ăn|Antal portioner
+Nấu xong|Klar
+Nấu xong rồi!|Maten är klar!
+Chúc bạn ngon miệng!|Smaklig måltid!
+Danh sách đang hiển thị lượng gốc của công thức.|Listan visar mängderna i originalreceptet.
+Chưa tải được món yêu thích|Det gick inte att läsa in favoriter
+Mở một công thức rồi bấm Yêu thích để lưu món tại đây.|Öppna ett recept och tryck på Favoriter för att spara det här.
 Chọn từ các công thức bạn đã lưu trong sổ tay.|Välj bland recepten du har sparat i din handbok.
 Tối nay bạn muốn ăn gì?|Vad vill du äta ikväll?
 Loại món|Typ av rätt

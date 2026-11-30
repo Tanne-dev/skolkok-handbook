@@ -1,5 +1,13 @@
 import {redirect} from 'next/navigation';
-import {requireOwner,AccessError} from '../lib/supabase/server';
+import {requireOwner, AccessError} from '../lib/supabase/server';
 import Handbook from './handbook';
-export const dynamic='force-dynamic';
-export default async function Page(){try{await requireOwner();}catch(e){if(e instanceof AccessError)redirect('/login');throw e;}return <Handbook analysisEnabled={Boolean(process.env.OPENROUTER_API_KEY?.trim())}/>;}
+
+export const dynamic = 'force-dynamic';
+
+export default async function Page() {
+  const {user} = await requireOwner().catch(error => {
+    if (error instanceof AccessError) redirect('/login');
+    throw error;
+  });
+  return <Handbook ownerId={user.id} analysisEnabled={Boolean(process.env.OPENROUTER_API_KEY?.trim())}/>;
+}

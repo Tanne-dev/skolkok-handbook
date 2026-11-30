@@ -1,7 +1,7 @@
 'use client';
 
 import {useState} from 'react';
-import {intlLocale} from '../lib/locale';
+import {ingredientAmount} from '../lib/ingredient-display';
 import {scaleIngredients, type Recipe} from '../lib/recipe';
 import {useLocale} from './locale-provider';
 
@@ -14,7 +14,6 @@ export default function PortionCalculator({recipes, selected, onSelect}: {
   const [portions, setPortions] = useState('');
   const recipe = recipes.find(item => item.id === selected);
   const result = recipe ? scaleIngredients(recipe, Number(portions)) : null;
-  const number = new Intl.NumberFormat(intlLocale(locale), {maximumFractionDigits: 2});
 
   return (
     <>
@@ -45,7 +44,7 @@ export default function PortionCalculator({recipes, selected, onSelect}: {
             result.map((ingredient, index) => <div className="ingredient-read" key={index}>
               <span>{ingredient.name || t('Nguyên liệu chưa đặt tên')}</span>
               <strong>{ingredient.total === null ? t('Chưa có định lượng') :
-                number.format(ingredient.total) + ' ' + t(ingredient.unit)}</strong>
+                ingredientAmount(ingredient.total, ingredient.unit, locale)}</strong>
             </div>)}
           <p className="fine">{t('Thời gian nấu không tự thay đổi khi đổi số suất.')}</p>
         </section>

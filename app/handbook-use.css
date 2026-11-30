@@ -1,0 +1,109 @@
+.handbook-sidebar .brand { margin-bottom: 30px; }
+.sidebar.handbook-sidebar nav button { min-height: 48px; }
+.handbook-topbar .topbar-right { margin-inline-start: auto; }
+.handbook-location { font-size: .95rem; font-weight: 650; }
+
+.account-menu { position: relative; }
+.account-menu summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+.account-menu summary::-webkit-details-marker { display: none; }
+.account-menu summary .avatar { width: 34px; height: 34px; }
+.account-menu-items {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  inset-inline-end: 0;
+  display: grid;
+  width: min(250px, 85vw);
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 8px 26px #14281e25;
+}
+.account-menu-items button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: start;
+}
+.account-menu-items button:hover { background: var(--canvas); }
+.account-menu summary:focus-visible,
+.account-menu-items button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+
+.search.library-search-first { margin: 0 0 18px !important; width: 100%; max-width: 520px; }
+.library-search-first input { min-height: 46px; font-size: 1rem; }
+.library-quick-filters { margin: 0 0 18px; }
+.library-quick-filters .tabs button { min-height: 44px; }
+.recipe-action-bar { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 18px; }
+.recipe-action-bar button { min-height: 46px; }
+.recipe-action-bar button[aria-pressed="true"] { border-color: #b7cfbd; background: #e8f2e7; color: var(--forest); }
+
+.recipe-activity { width: min(100%, 760px); margin-inline: auto; padding: clamp(16px, 4vw, 32px); }
+.activity-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.activity-header h2 { margin: 0; font-size: 1.4rem; overflow-wrap: anywhere; }
+.activity-step {
+  margin: 25px 0;
+  padding: clamp(18px, 4vw, 30px);
+  border-radius: 16px;
+  background: #edf4ea;
+  color: var(--forest-deep);
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.activity-controls { display: flex; flex-wrap: wrap; gap: 10px; }
+.activity-controls button { flex: 1 1 120px; }
+.recipe-activity button { min-height: 46px; }
+.activity-ingredients-toggle { margin-top: 16px; }
+.activity-ingredients { margin-top: 18px; }
+.activity-servings { max-width: 220px; font-size: 1rem; }
+.activity-servings input { min-height: 46px; font-size: 1rem; }
+.activity-list { padding: 0; margin: 10px 0 0; list-style: none; }
+.activity-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 46px;
+  padding: 10px 0;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 1rem;
+}
+label.activity-item { cursor: pointer; }
+.activity-item input[type="checkbox"] { width: 22px; height: 22px; flex-shrink: 0; }
+.activity-item span { flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; }
+.activity-item:has(input:checked) span { text-decoration: line-through; }
+.activity-finished { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 1.25rem; }
+
+@media (max-width: 700px) {
+  .handbook-sidebar .brand { margin-bottom: 12px; }
+  .handbook-sidebar nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .sidebar.handbook-sidebar nav button { justify-content: center; gap: 5px; padding: 6px 4px; white-space: normal; }
+  .sidebar.handbook-sidebar nav button svg { flex-shrink: 0; width: 16px; }
+  .handbook-topbar .topbar-right { gap: 5px; }
+}
+
+@media (max-width: 360px) {
+  .sidebar.handbook-sidebar nav button { flex-direction: column; }
+  .account-menu summary > span:not(.avatar) { display: none; }
+}
